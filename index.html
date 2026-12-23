@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raymond Wiki — Echo Haven Field Guide</title>
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-elev: #131320;
+      --bg-card: #19192a;
+      --bg-card-hover: #212138;
+      --border: #2a2a44;
+      --text: #ececf6;
+      --muted: #9c9cb8;
+      --accent: #8b5cf6;
+      --accent-bright: #a78bfa;
+      --accent-soft: rgba(139, 92, 246, 0.14);
+      --gold: #f5b942;
+      --green: #34d399;
+      --red: #f87171;
+      --cyan: #38bdf8;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 35%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #4c1d95);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav a {
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav a:hover, .nav a.active {
+      background: var(--accent-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .staff-toggle-box {
+      margin-top: auto;
+      padding: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #2f2f4a;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* Main Content */
+    .main {
+      padding: 36px 44px 80px;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(19, 19, 32, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .section {
+      margin-bottom: 44px;
+      scroll-margin-top: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Command Badges */
+    .cmd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-code {
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      background: #10101c;
+      border: 1px solid var(--border);
+      color: var(--accent-bright);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: all;
+    }
+
+    .cmd-code:hover {
+      border-color: var(--accent);
+      background: #17172b;
+    }
+
+    .cmd-desc {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Inputs & Calculator */
+    .search-input, .num-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #10101c;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus, .num-input:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .calc-result {
+      background: #10101c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pill-gold { background: rgba(245, 185, 66, 0.16); color: var(--gold); }
+    .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .pill-purple { background: var(--accent-soft); color: var(--accent-bright); }
+
+    .stone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stone-chip {
+      background: #10101c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .stone-chip:hover { border-color: var(--accent); }
+
+    .note {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      margin: 14px 0;
+    }
+
+    .staff-only { display: none; }
+    body.show-staff .staff-only { display: block; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .main { padding: 24px 18px 60px; }
+      .calc-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🐉</div>
+        <div>
+          <h1>Raymond Wiki</h1>
+          <span>Echo Haven Field Guide</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#getting-started">🚀 Getting Started</a>
+        <a href="#economy">💰 Economy &amp; Shop</a>
+        <a href="#megastones">💎 Mega Stones (47)</a>
+        <a href="#leveling">📈 Leveling &amp; Ranks</a>
+        <a href="#characters">🎭 Characters &amp; Bounties</a>
+        <a href="#casino">🎰 The Casino</a>
+        <a href="#staff" class="staff-only">🛡️ Staff Reference</a>
+      </nav>
+
+      <div class="staff-toggle-box">
+        <div>
+          <strong>Staff Reference</strong>
+          <div style="font-size: 0.75rem; color: var(--muted);">Show staff-only commands</div>
+        </div>
+        <label class="switch" aria-label="Toggle Staff Reference">
+          <input type="checkbox" id="staffToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <span class="hero-badge">Echo Haven Official Bot</span>
+        <h2>Raymond's Field Guide</h2>
+        <p>
+          Everything you need to know about Echo Haven's economy, leveling ranks, character rosters,
+          roleplay bounties, and casino games. Click any command badge to copy it straight to your clipboard.
+        </p>
+      </section>
+
+      <!-- GETTING STARTED -->
+      <section id="getting-started" class="section">
+        <div class="section-header">
+          <h3>🚀 Getting Started &amp; Core Commands</h3>
+          <span class="pill pill-purple">Prefix: !r or /slash</span>
+        </div>
+
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/help">/help</code>
+            <span class="cmd-desc">Opens Raymond's quick field guide inside Discord (also works with <code>!r help</code>).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character profile">/character profile [user]</code>
+            <span class="cmd-desc">View Echo Shards, Chat Level, XP progress bar, and registered character count (<code>!r bal</code>, <code>!r rank</code>).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character leaderboard">/character leaderboard</code>
+            <span class="cmd-desc">View the top 10 highest-level members in Echo Haven (<code>!r lb</code>).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character roster">/character roster [user]</code>
+            <span class="cmd-desc">View a player's approved characters, Reputation points, and RP rank titles (<code>!r chars</code>).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/bump">/bump</code>
+            <span class="cmd-desc">Bump Echo Haven on Disboard every 2 hours to earn <strong>+50 Echo Shards</strong> (multipliers apply!).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECONOMY & SHOP -->
+      <section id="economy" class="section">
+        <div class="section-header">
+          <h3>💰 Economy &amp; Premium Shop</h3>
+          <span class="pill pill-gold">Currency: Echo Shards 💠</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="card">
+            <h4>Daily Rations &amp; Multipliers</h4>
+            <p>Use <code class="cmd-code" data-copy="/economy daily">/economy daily</code> (or <code>!r daily</code>) every 24 hours for <strong>100 💠</strong>.</p>
+            <p><strong>Multiplier Stacking:</strong> An active <strong>Amulet Coin</strong> gives <strong>1.5x</strong> for 24h. Server Boosters get <strong>2.0x</strong>. Together they stack to <strong>3.0x</strong> on dailies, bumps, and casino wins.</p>
+          </div>
+          <div class="card">
+            <h4>Buying &amp; Using Items</h4>
+            <p>Buy with <code class="cmd-code" data-copy="/economy buy">/economy buy [item]</code> or <code>!r buy "item name"</code>.</p>
+            <p>Check your bag with <code class="cmd-code" data-copy="/economy inventory">/economy inventory</code> and activate items with <code class="cmd-code" data-copy="/economy use">/economy use [item]</code>.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Effect / Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-green">Tier 1</span></td>
+                <td><strong>Expedition Ration</strong></td>
+                <td>1,500 💠</td>
+                <td>Grants an instant <strong>+50 Reputation</strong> to one of your approved characters.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-green">Tier 1</span></td>
+                <td><strong>Amulet Coin</strong></td>
+                <td>2,000 💠</td>
+                <td>Activates a <strong>1.5x Shard Multiplier</strong> for 24 hours.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-purple">Tier 2</span></td>
+                <td><strong>Evolution Stones</strong></td>
+                <td>3,000 💠</td>
+                <td>Fire, Water, Leaf, Thunder, Moon, Sun, Shiny, Dusk, Dawn, or Ice Stone.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-purple">Tier 2</span></td>
+                <td><strong>Key Lore Items</strong></td>
+                <td>10,000 💠</td>
+                <td>Mega Bracelet, Z-Ring, or Tera Orb.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-purple">Tier 2</span></td>
+                <td><strong>Mega Stones</strong></td>
+                <td>50,000 💠</td>
+                <td>All 47 specific Mega Stones (searchable below).</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-gold">Tier 3</span></td>
+                <td><strong>Custom Emoji</strong></td>
+                <td>150,000 💠</td>
+                <td>Redeem via Staff Ticket to add a custom emoji to the server.</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-gold">Tier 3</span></td>
+                <td><strong>Custom Role</strong></td>
+                <td>250,000 💠</td>
+                <td>Creates and equips your own custom-colored role (<code>!r use "custom role" #HEX Name</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-gold">Tier 4</span></td>
+                <td><strong>RP Base</strong></td>
+                <td>1,000,000 💠</td>
+                <td>Constructs your own permanently managed personal RP text channel.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MEGA STONES SEARCH -->
+      <section id="megastones" class="section">
+        <div class="section-header">
+          <h3>💎 Searchable Mega Stones Catalog (50,000 💠 each)</h3>
+          <span class="pill pill-purple">Click any stone to copy buy command</span>
+        </div>
+
+        <input type="text" id="stoneSearch" class="search-input" placeholder="Search Mega Stones (e.g. Lucarionite, Charizardite, Gengarite)..." />
+        <div id="stoneGrid" class="stone-grid"></div>
+      </section>
+
+      <!-- LEVELING & RANKS -->
+      <section id="leveling" class="section">
+        <div class="section-header">
+          <h3>📈 Leveling System &amp; Milestone Roles</h3>
+          <span class="pill pill-green">60s XP Cooldown</span>
+        </div>
+
+        <div class="card" style="margin-bottom: 16px;">
+          <h4>"Chat Well" XP Curve</h4>
+          <p>
+            Messages earn XP once per minute outside bot-commands. Longer, higher-effort messages earn more XP
+            (8–12 XP for short replies, up to 36–45 XP for 100+ character messages). Levels 1–10 progress quickly;
+            Levels 11–100 scale exponentially.
+          </p>
+
+          <div class="calc-box" style="margin-top: 12px;">
+            <div>
+              <label for="lvlInput" style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
+                Interactive Level → XP Calculator (1–100)
+              </label>
+              <input type="number" id="lvlInput" class="num-input" min="1" max="100" value="10" />
+            </div>
+            <div id="lvlOutput" class="calc-result"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Unlocked Role</th>
+                <th>Total XP Required</th>
+                <th>Perks</th>
+              </tr>
+            </thead>
+            <tbody id="milestoneTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHARACTERS & BOUNTIES -->
+      <section id="characters" class="section">
+        <div class="section-header">
+          <h3>🎭 Characters &amp; Roleplay Bounties</h3>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="card">
+            <h4>Submitting a Character</h4>
+            <p>You can submit directly in Discord or paste a <strong>Google Docs link</strong> (or upload a <code>.docx</code> file).</p>
+            <p><strong>Important for Google Docs:</strong> Set sharing to <em>Anyone with the link → Viewer</em> so Raymond can translate your text and carry over all embedded artwork straight into your personal forum thread.</p>
+          </div>
+          <div class="card">
+            <h4>Roleplay Bounties</h4>
+            <p><code class="cmd-code" data-copy="!r bountyrole">!r bountyrole</code> — Toggle bounty ping notifications on or off.</p>
+            <p><code class="cmd-code" data-copy="!r claim ">!r claim [Character Name]</code> — Run inside an active bounty thread when you finish the RP to register for the Shard &amp; Reputation payout.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Character Reputation Ranks</h4>
+          <p>
+            🥉 <strong>Rookie Explorer</strong> (0–49) &nbsp;•&nbsp;
+            🥈 <strong>Bronze Mercenary</strong> (50–149) &nbsp;•&nbsp;
+            🥇 <strong>Silver Ranger</strong> (150–299) &nbsp;•&nbsp;
+            🏅 <strong>Gold Elite</strong> (300–499) &nbsp;•&nbsp;
+            💎 <strong>Platinum Vanguard</strong> (500–999) &nbsp;•&nbsp;
+            👑 <strong>Guild Master</strong> (1,000+)
+          </p>
+        </div>
+      </section>
+
+      <!-- CASINO -->
+      <section id="casino" class="section">
+        <div class="section-header">
+          <h3>🎰 Echo Haven Casino</h3>
+          <span class="pill pill-gold">Use in #bot-commands</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>🏎️ Cyclizar Derby — 3.0x Payout</h4>
+            <p><code class="cmd-code" data-copy="/casino race">/casino race &lt;color&gt; &lt;bet&gt;</code></p>
+            <p>Bet on 🔴 Red, 🔵 Blue, 🟢 Green, or 🟡 Yellow in a 4-way dirt track drag race.</p>
+          </div>
+          <div class="card">
+            <h4>🤼 Machoke Wrestling — 1.8x Payout</h4>
+            <p><code class="cmd-code" data-copy="/casino wrestle">/casino wrestle &lt;fighter&gt; &lt;bet&gt;</code></p>
+            <p>Pick 💥 Crusher (dirty brawler) or 🥋 Iron (disciplined martial artist) in the underground ring.</p>
+          </div>
+          <div class="card">
+            <h4>🐉 Scale Shooting — 2.5x Payout</h4>
+            <p><code class="cmd-code" data-copy="/casino scaleshot">/casino scaleshot &lt;shooter&gt; &lt;bet&gt;</code></p>
+            <p>Bet on 🎯 Apex, 🌪️ Brute, or ✨ Clang as three Kommo-o shatter launched clay skeets.</p>
+          </div>
+          <div class="card">
+            <h4>🎰 Slot Machine — 1.5x / 5.0x Payout</h4>
+            <p><code class="cmd-code" data-copy="/casino slots">/casino slots &lt;bet&gt;</code></p>
+            <p>Match 2 of a kind for <strong>1.5x</strong>, or hit all 3 for a <strong>5.0x Jackpot</strong>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAFF REFERENCE -->
+      <section id="staff" class="section staff-only">
+        <div class="section-header">
+          <h3>🛡️ Staff Reference</h3>
+          <span class="pill pill-purple">Staff Only</span>
+        </div>
+
+        <div class="note">
+          <strong>Versioned Character Edits:</strong> Use <code>/character edit</code> to post a versioned update
+          (<code>Version 2</code>, <code>Version 3</code>, stamped with <code>Edited on &lt;date&gt;</code>) directly into
+          a member's approved character forum thread. You can supply a Google Doc URL, edit individual template fields
+          (<em>Name, Age, Species, Personality, Backstory, Art Credit</em>), or attach new art directly.
+        </div>
+
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character edit">/character edit</code>
+            <span class="cmd-desc">Post a versioned edit (<code>Version X</code> + <code>Edited on &lt;date&gt;</code>) using a Google Doc link or individual character fields.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/import_doc">/import_doc &lt;member&gt; &lt;doc_url&gt;</code>
+            <span class="cmd-desc">Translate a public Google Doc (text + images) directly into a member's character forum thread and register them.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character add">/character add &lt;member&gt; &lt;name&gt; [rep]</code>
+            <span class="cmd-desc">Manually register a character on a member's roster (<code>/character remove</code> to delete).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r approve">!r approve [manual_name]</code>
+            <span class="cmd-desc">Reply to a submission to approve, translate docs/images, post to forum, and grant Verified Roleplayer.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r resolve">!r resolve @Creator &lt;total_shards&gt; &lt;rep&gt;</code>
+            <span class="cmd-desc">Run inside an active bounty thread to split Shards evenly, award Reputation, and lock/archive the thread.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/setlevel">/setlevel &lt;member&gt; &lt;level&gt;</code>
+            <span class="cmd-desc">Set a member's chat level (0–100) and automatically sync their milestone roles.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/prune_leaderboard">/prune_leaderboard</code>
+            <span class="cmd-desc">Remove departed members from the leveling database.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r unsus">!r unsus @member</code>
+            <span class="cmd-desc">Lift onboarding honeypot quarantine and restore the Citizen role.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script>
+    const MEGA_STONES = [
+      "Abomasite", "Absolite", "Aerodactylite", "Aggronite", "Alakazite", "Altarianite",
+      "Ampharosite", "Audinite", "Banettite", "Beedrillite", "Blastoisinite", "Blazikenite",
+      "Cameruptite", "Charizardite X", "Charizardite Y", "Diancite", "Galladite", "Garchompite",
+      "Gardevoirite", "Gengarite", "Glalitite", "Gyaradosite", "Heracronite", "Houndoominite",
+      "Kangaskhanite", "Latiasite", "Latiosite", "Lopunnite", "Lucarionite", "Manectite",
+      "Mawilite", "Medichamite", "Metagrossite", "Mewtwonite X", "Mewtwonite Y", "Pidgeotite",
+      "Pinsirite", "Sablenite", "Salamencite", "Sceptilite", "Scizorite", "Sharpedonite",
+      "Slowbronite", "Steelixite", "Swampertite", "Tyranitarite", "Venusaurite"
+    ];
+
+    const MILESTONES = [
+      { lvl: 10, role: "Settler [Level 10]", perk: "Unlocks link embeds & media uploads in general chat" },
+      { lvl: 20, role: "Noibat [Level 20]", perk: "Hoisted rank role" },
+      { lvl: 30, role: "Young Noibat [Level 30]", perk: "Hoisted rank role" },
+      { lvl: 40, role: "Bullied Noibat [Level 40]", perk: "Hoisted rank role" },
+      { lvl: 50, role: "Teenage Noivern [Level 50]", perk: "Hoisted rank role" },
+      { lvl: 60, role: "Noivern Jockey [Level 60]", perk: "Hoisted rank role" },
+      { lvl: 70, role: "Noivern Graduate [Level 70]", perk: "Hoisted rank role" },
+      { lvl: 80, role: "Serious Adventurer [level 80]", perk: "Hoisted rank role" },
+      { lvl: 90, role: "Sandwich Master [Level 90]", perk: "Hoisted rank role" },
+      { lvl: 100, role: "Koraidon's Favourite [Level 100]", perk: "Maximum Echo Haven rank" }
+    ];
+
+    function xpForLevel(level) {
+      if (level <= 0) return 0;
+      if (level <= 10) return Math.floor(10 * (level ** 2) + 40 * level);
+      const diff = level - 10;
+      return Math.floor(1400 + 35 * (diff ** 2.6) + 150 * diff);
+    }
+
+    // Toast helper
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast(`Copied: ${text}`));
+    }
+
+    document.querySelectorAll(".cmd-code").forEach(el => {
+      el.addEventListener("click", () => copyText(el.dataset.copy || el.textContent.trim()));
+    });
+
+    // Render Mega Stones
+    const stoneGrid = document.getElementById("stoneGrid");
+    const stoneSearch = document.getElementById("stoneSearch");
+
+    function renderStones(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = MEGA_STONES.filter(s => s.toLowerCase().includes(q));
+      stoneGrid.innerHTML = filtered.map(stone => `
+        <div class="stone-chip" data-stone="${stone.toLowerCase()}">
+          <span>${stone}</span>
+          <span style="color: var(--gold); font-size: 0.78rem;">50k</span>
+        </div>
+      `).join("");
+
+      stoneGrid.querySelectorAll(".stone-chip").forEach(chip => {
+        chip.addEventListener("click", () => copyText(`!r buy ${chip.dataset.stone}`));
+      });
+    }
+
+    renderStones();
+    stoneSearch.addEventListener("input", e => renderStones(e.target.value));
+
+    // Render Milestone Table
+    const milestoneTable = document.getElementById("milestoneTable");
+    milestoneTable.innerHTML = MILESTONES.map(m => `
+      <tr>
+        <td><strong>Level ${m.lvl}</strong></td>
+        <td>${m.role}</td>
+        <td><code>${xpForLevel(m.lvl).toLocaleString()} XP</code></td>
+        <td style="color: var(--muted);">${m.perk}</td>
+      </tr>
+    `).join("");
+
+    // XP Calculator
+    const lvlInput = document.getElementById("lvlInput");
+    const lvlOutput = document.getElementById("lvlOutput");
+
+    function updateCalc() {
+      let lvl = parseInt(lvlInput.value, 10);
+      if (isNaN(lvl) || lvl < 1) lvl = 1;
+      if (lvl > 100) lvl = 100;
+      const totalXp = xpForLevel(lvl);
+      const prevXp = xpForLevel(lvl - 1);
+      const stepXp = totalXp - prevXp;
+      const estMsgs = Math.ceil(totalXp / 25);
+      lvlOutput.innerHTML = `
+        <strong>Level ${lvl}</strong> requires <strong>${totalXp.toLocaleString()} total XP</strong><br/>
+        <span style="color: var(--muted);">+${stepXp.toLocaleString()} XP from Level ${lvl - 1} • ~${estMsgs.toLocaleString()} avg. messages</span>
+      `;
+    }
+
+    lvlInput.addEventListener("input", updateCalc);
+    updateCalc();
+
+    // Staff Toggle
+    const staffToggle = document.getElementById("staffToggle");
+    staffToggle.addEventListener("change", () => {
+      document.body.classList.toggle("show-staff", staffToggle.checked);
+    });
+  </script>
+</body>
+</html>
