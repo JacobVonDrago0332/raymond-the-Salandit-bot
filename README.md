@@ -1,4 +1,4 @@
-# 🐉 Raymond — Official Bot & Wiki for Echo Haven
+# 🐉 Raymond: Official Bot & Wiki for Echo Haven
 
 [![Live Wiki](https://img.shields.io/badge/📖_Live_Wiki-Open_Field_Guide-8b5cf6?style=for-the-badge)](https://jacobvondrago0332.github.io/raymond-wiki/)
 [![Join Echo Haven](https://img.shields.io/badge/💬_Join_Echo_Haven-Disboard-5865F2?style=for-the-badge)](https://disboard.org/server/1498429024769409065)
