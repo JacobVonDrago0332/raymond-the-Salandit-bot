@@ -3,7 +3,7 @@
 [![Live Wiki](https://img.shields.io/badge/📖_Live_Wiki-Open_Field_Guide-8b5cf6?style=for-the-badge)](https://jacobvondrago0332.github.io/raymond-wiki/)
 [![Join Echo Haven](https://img.shields.io/badge/💬_Join_Echo_Haven-Disboard-5865F2?style=for-the-badge)](https://disboard.org/server/1498429024769409065)
 
-Welcome to **Echo Haven**, a Pokémon Roleplay Discord community powered by **Raymond**—our custom all-in-one server manager, economy engine, leveling system, character roster tracker, and casino host.
+Welcome to **Echo Haven**, a Pokémon Roleplay Discord community powered by **Raymond** our custom all-in-one server manager, economy engine, leveling system, character roster tracker, and casino host.
 
 > 👉 **Browse the full interactive wiki (with XP Calculator & searchable Mega Stones catalog):**  
 > **[https://jacobvondrago0332.github.io/raymond-wiki/](https://jacobvondrago0332.github.io/raymond-wiki/)**
@@ -45,7 +45,7 @@ Wager Echo Shards on four custom Pokémon-themed games:
 ### 🛡️ 24/7 Automated Security
 * Built-in anti-invite scanner, anti-spam raid protection, 24-hour new-account age trap, onboarding honeypot, and full audit-log tracking to keep the server safe for roleplayers.
 
----
+-
 
 ## 🚀 Join Echo Haven
 
