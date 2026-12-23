@@ -112,49 +112,6 @@
       text-decoration: none;
     }
 
-    .staff-toggle-box {
-      margin-top: auto;
-      padding: 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.85rem;
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: #2f2f4a;
-      border-radius: 999px;
-      transition: 0.2s;
-    }
-    .slider:before {
-      content: "";
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background: white;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-    input:checked + .slider { background: var(--accent); }
-    input:checked + .slider:before { transform: translateX(18px); }
-
     /* Main Content */
     .main {
       padding: 36px 44px 90px;
@@ -238,12 +195,6 @@
     .section-header h3 {
       margin: 0;
       font-size: 1.38rem;
-    }
-
-    .sub-heading {
-      margin: 22px 0 10px;
-      font-size: 1.05rem;
-      color: var(--accent-bright);
     }
 
     .grid-2 {
@@ -431,9 +382,6 @@
       margin: 14px 0;
     }
 
-    .staff-only { display: none; }
-    body.show-staff .staff-only { display: block; }
-
     .toast {
       position: fixed;
       bottom: 22px;
@@ -489,19 +437,7 @@
         <a href="#bounties">⚔️ Roleplay Bounties</a>
         <a href="#casino">🎰 The Casino</a>
         <a href="#security">🛡️ Security &amp; Logging</a>
-        <a href="#staff" class="staff-only">⚙️ Staff Reference</a>
       </nav>
-
-      <div class="staff-toggle-box">
-        <div>
-          <strong>Staff Reference</strong>
-          <div style="font-size: 0.75rem; color: var(--muted);">Show staff-only commands</div>
-        </div>
-        <label class="switch" aria-label="Toggle Staff Reference">
-          <input type="checkbox" id="staffToggle" />
-          <span class="slider"></span>
-        </label>
-      </div>
     </aside>
 
     <main class="main">
@@ -530,7 +466,7 @@
 
         <div class="note">
           <strong>Channel Rule:</strong> Economy, Shop, Profile, Roster, and Casino commands should be used in
-          <strong>#bot-commands</strong> (Staff can run them anywhere).
+          <strong>#bot-commands</strong>.
         </div>
 
         <div class="cmd-list">
@@ -816,103 +752,7 @@
           </div>
           <div class="card">
             <h4>Full Audit &amp; Activity Logs</h4>
-            <p>Logs message edits/deletes, global &amp; server avatar changes, username/nickname/role updates, invite tracking, server setting/channel/role changes, and Auttaja-style Wall of Shame moderation logs.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- STAFF REFERENCE -->
-      <section id="staff" class="section staff-only">
-        <div class="section-header">
-          <h3>⚙️ Staff Reference</h3>
-          <span class="pill pill-purple">Staff Only</span>
-        </div>
-
-        <h4 class="sub-heading">🎭 Character, Doc &amp; Team Management</h4>
-        <div class="cmd-list">
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/character edit">/character edit</code>
-            <span class="cmd-desc">Post a versioned edit (<code>Version X</code> + <code>Edited on &lt;date&gt;</code>) via <code>doc_url</code>, individual fields (<em>new_name, age, species, personality, backstory, art_credit</em>), and/or direct <code>art_image</code> upload.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/import_doc">/import_doc &lt;member&gt; &lt;doc_url&gt; [name]</code>
-            <span class="cmd-desc">Translate a public Google Doc (text + images) directly into a member's character forum thread and register them (prefix: <code>!r importdoc</code>).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r approve">!r approve [manual_name]</code>
-            <span class="cmd-desc">Reply to a character submission to approve, translate docs/images, post to forum, register, and grant Verified Roleplayer.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r reject ">!r reject &lt;reason&gt;</code>
-            <span class="cmd-desc">Reply to a character submission to delete it and DM the submitter the rejection reason.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r approve-team">!r approve-team</code>
-            <span class="cmd-desc">Reply to a team submission to approve and move it to the Approved Teams channel (<code>!r reject-team &lt;reason&gt;</code> to reject).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/character add">/character add &lt;member&gt; &lt;name&gt; [rep]</code>
-            <span class="cmd-desc">Manually add a character to a roster (<code>!r addchar</code>). Use <code>/character remove</code> or <code>!r removechar</code> to remove.</span>
-          </div>
-        </div>
-
-        <h4 class="sub-heading">⚔️ Bounty Administration</h4>
-        <div class="cmd-list">
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r approve-bounty">!r approve-bounty [tag_name]</code>
-            <span class="cmd-desc">Reply to a bounty submission to publish it to the Active Bounties forum and ping the RP Bounty role (<code>!r reject-bounty &lt;reason&gt;</code> to reject).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r resolve ">!r resolve @Creator &lt;total_shards&gt; &lt;rep&gt;</code>
-            <span class="cmd-desc">Run inside an active bounty thread to deduct Shards from the creator, split evenly among all claimants, award Reputation, and lock/archive the thread.</span>
-          </div>
-        </div>
-
-        <h4 class="sub-heading">📈 Economy, Leveling &amp; Server Config</h4>
-        <div class="cmd-list">
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r addshard ">!r addshard @member &lt;amount&gt;</code>
-            <span class="cmd-desc">Add or remove (negative number) Echo Shards from a member's wallet.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/setlevel">/setlevel &lt;member&gt; &lt;level&gt;</code>
-            <span class="cmd-desc">Set a member's chat level (0–100) and automatically sync their milestone roles (prefix: <code>!r setlevel</code>).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/set_level_channel">/set_level_channel &lt;channel&gt;</code>
-            <span class="cmd-desc">Change the channel where Raymond posts level-up announcements.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/sync_arcane">/sync_arcane</code>
-            <span class="cmd-desc">Scan all members' existing level roles and seed their starting level &amp; XP (prefix: <code>!r syncarcane</code>).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/prune_leaderboard">/prune_leaderboard</code>
-            <span class="cmd-desc">Remove departed members from the leveling database (prefix: <code>!r prunelb</code>).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/reactionrole_add">/reactionrole_add &lt;msg_id&gt; &lt;emoji&gt; &lt;role&gt;</code>
-            <span class="cmd-desc">Bind a self-assignable role to a reaction on a message in the current channel (<code>/reactionrole_remove</code> to unbind).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/test_bump">/test_bump</code>
-            <span class="cmd-desc">Instantly test the Bump Squad reminder embed and role ping in the current channel.</span>
-          </div>
-        </div>
-
-        <h4 class="sub-heading">🔨 Moderation &amp; Quarantine</h4>
-        <div class="cmd-list">
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r kick ">!r kick @member [reason]</code>
-            <span class="cmd-desc">Kick a member and log to Wall of Shame / Staff Logs (<code>!r multikick @u1 @u2 [reason]</code> for mass kicks).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r ban ">!r ban &lt;@member or ID&gt; [reason]</code>
-            <span class="cmd-desc">Ban a user by mention or ID (<code>!r multiban</code> for mass bans, <code>!r unban &lt;ID&gt; [reason]</code> to unban).</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r unsus ">!r unsus @member</code>
-            <span class="cmd-desc">Remove the onboarding honeypot <code>Sus</code> role and restore <code>Citizen</code> access.</span>
+            <p>Logs message edits/deletes, global &amp; server avatar changes, username/nickname/role updates, invite tracking, server setting/channel/role changes, and detailed Wall of Shame moderation logs.</p>
           </div>
         </div>
       </section>
@@ -1020,11 +860,6 @@
 
     lvlInput.addEventListener("input", updateCalc);
     updateCalc();
-
-    const staffToggle = document.getElementById("staffToggle");
-    staffToggle.addEventListener("change", () => {
-      document.body.classList.toggle("show-staff", staffToggle.checked);
-    });
   </script>
 </body>
 </html>
