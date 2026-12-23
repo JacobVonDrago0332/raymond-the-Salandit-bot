@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raymond Wiki — Echo Haven Field Guide</title>
+  <title>Raymond Wiki — Echo Haven Complete Field Guide</title>
   <style>
     :root {
       --bg: #0b0b12;
@@ -26,13 +26,12 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: var(--sans);
-      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.12), transparent 35%), var(--bg);
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.14), transparent 38%), var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
@@ -42,7 +41,7 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px 1fr;
       min-height: 100vh;
     }
 
@@ -57,7 +56,7 @@
       padding: 24px 18px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .brand {
@@ -69,8 +68,8 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
       background: linear-gradient(135deg, #7c3aed, #4c1d95);
       display: grid;
@@ -82,7 +81,7 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: 0.02em;
     }
 
@@ -102,7 +101,7 @@
       padding: 9px 12px;
       border-radius: 8px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 500;
       transition: background 0.15s, color 0.15s;
     }
@@ -158,13 +157,13 @@
 
     /* Main Content */
     .main {
-      padding: 36px 44px 80px;
-      max-width: 1080px;
+      padding: 36px 44px 90px;
+      max-width: 1120px;
       width: 100%;
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(19, 19, 32, 0.9));
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(19, 19, 32, 0.92));
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 30px 32px;
@@ -186,17 +185,42 @@
 
     .hero h2 {
       margin: 0 0 10px;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
     }
 
     .hero p {
       margin: 0;
       color: var(--muted);
-      max-width: 720px;
+      max-width: 760px;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-pill {
+      background: rgba(11, 11, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .stat-pill span {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .section {
-      margin-bottom: 44px;
+      margin-bottom: 48px;
       scroll-margin-top: 24px;
     }
 
@@ -208,17 +232,30 @@
       margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
     .section-header h3 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
+    }
+
+    .sub-heading {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent-bright);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
 
     .card {
@@ -230,17 +267,19 @@
 
     .card h4 {
       margin: 0 0 8px;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--text);
     }
 
-    .card p {
-      margin: 0 0 10px;
+    .card p, .card li {
       color: var(--muted);
       font-size: 0.92rem;
     }
 
+    .card p { margin: 0 0 10px; }
     .card p:last-child { margin-bottom: 0; }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .card li { margin-bottom: 4px; }
 
     /* Command Badges */
     .cmd-list {
@@ -263,7 +302,7 @@
 
     .cmd-code {
       font-family: var(--mono);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       background: #10101c;
       border: 1px solid var(--border);
       color: var(--accent-bright);
@@ -281,7 +320,7 @@
 
     .cmd-desc {
       flex: 1;
-      min-width: 220px;
+      min-width: 240px;
       font-size: 0.92rem;
       color: var(--muted);
     }
@@ -297,7 +336,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
     }
 
     th, td {
@@ -310,7 +349,7 @@
       background: var(--bg-elev);
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -325,7 +364,7 @@
       border: 1px solid var(--border);
       background: #10101c;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
 
@@ -350,19 +389,21 @@
 
     .pill {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
     }
 
     .pill-gold { background: rgba(245, 185, 66, 0.16); color: var(--gold); }
     .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--green); }
     .pill-purple { background: var(--accent-soft); color: var(--accent-bright); }
+    .pill-red { background: rgba(248, 113, 113, 0.16); color: var(--red); }
+    .pill-cyan { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
 
     .stone-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -435,7 +476,7 @@
         <div class="brand-icon">🐉</div>
         <div>
           <h1>Raymond Wiki</h1>
-          <span>Echo Haven Field Guide</span>
+          <span>Echo Haven Complete Guide</span>
         </div>
       </div>
 
@@ -444,9 +485,11 @@
         <a href="#economy">💰 Economy &amp; Shop</a>
         <a href="#megastones">💎 Mega Stones (47)</a>
         <a href="#leveling">📈 Leveling &amp; Ranks</a>
-        <a href="#characters">🎭 Characters &amp; Bounties</a>
+        <a href="#characters">🎭 Characters &amp; Docs</a>
+        <a href="#bounties">⚔️ Roleplay Bounties</a>
         <a href="#casino">🎰 The Casino</a>
-        <a href="#staff" class="staff-only">🛡️ Staff Reference</a>
+        <a href="#security">🛡️ Security &amp; Logging</a>
+        <a href="#staff" class="staff-only">⚙️ Staff Reference</a>
       </nav>
 
       <div class="staff-toggle-box">
@@ -463,41 +506,53 @@
 
     <main class="main">
       <section class="hero">
-        <span class="hero-badge">Echo Haven Official Bot</span>
-        <h2>Raymond's Field Guide</h2>
+        <span class="hero-badge">Echo Haven Official Server Bot</span>
+        <h2>Raymond's Complete Field Guide</h2>
         <p>
-          Everything you need to know about Echo Haven's economy, leveling ranks, character rosters,
-          roleplay bounties, and casino games. Click any command badge to copy it straight to your clipboard.
+          Full documentation for every system Raymond runs in Echo Haven—Economy, Leveling, Character Rosters,
+          Google Docs Forum Imports, Versioned Edits, Roleplay Bounties, Casino Games, and Automated Security.
+          Click any command badge to copy it straight to your clipboard.
         </p>
+        <div class="quick-stats">
+          <div class="stat-pill"><strong>!r &amp; /slash</strong><span>Dual Command Support</span></div>
+          <div class="stat-pill"><strong>100 Levels</strong><span>10 Hoisted Milestone Roles</span></div>
+          <div class="stat-pill"><strong>47 Mega Stones</strong><span>Plus 10 Evo Stones &amp; Key Items</span></div>
+          <div class="stat-pill"><strong>4 Casino Games</strong><span>Up to 5.0x Base Payouts</span></div>
+        </div>
       </section>
 
       <!-- GETTING STARTED -->
       <section id="getting-started" class="section">
         <div class="section-header">
-          <h3>🚀 Getting Started &amp; Core Commands</h3>
+          <h3>🚀 Getting Started &amp; General Utilities</h3>
           <span class="pill pill-purple">Prefix: !r or /slash</span>
+        </div>
+
+        <div class="note">
+          <strong>Channel Rule:</strong> Economy, Shop, Profile, Roster, and Casino commands should be used in
+          <strong>#bot-commands</strong> (Staff can run them anywhere).
         </div>
 
         <div class="cmd-list">
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/help">/help</code>
-            <span class="cmd-desc">Opens Raymond's quick field guide inside Discord (also works with <code>!r help</code>).</span>
+            <span class="cmd-desc">Opens Raymond's Field Guide embed with a direct button to this wiki (aliases: <code>!r help</code>, <code>!r wiki</code>, <code>!r commands</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/character profile">/character profile [user]</code>
-            <span class="cmd-desc">View Echo Shards, Chat Level, XP progress bar, and registered character count (<code>!r bal</code>, <code>!r rank</code>).</span>
+            <span class="cmd-desc">View Echo Shards, Chat Level, XP bar, Server Rank, and approved character count (aliases: <code>!r bal</code>, <code>!r balance</code>, <code>!r rank</code>, <code>!r level</code>, <code>!r lvl</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/character leaderboard">/character leaderboard</code>
-            <span class="cmd-desc">View the top 10 highest-level members in Echo Haven (<code>!r lb</code>).</span>
+            <span class="cmd-desc">View the top 10 highest-level active members in Echo Haven (aliases: <code>!r lb</code>, <code>!r top</code>, <code>!r levels</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/character roster">/character roster [user]</code>
-            <span class="cmd-desc">View a player's approved characters, Reputation points, and RP rank titles (<code>!r chars</code>).</span>
+            <span class="cmd-desc">View a member's approved characters, Reputation points, and Guild Ranks (aliases: <code>!r chars</code>, <code>!r characters</code>, <code>!r roster</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/bump">/bump</code>
-            <span class="cmd-desc">Bump Echo Haven on Disboard every 2 hours to earn <strong>+50 Echo Shards</strong> (multipliers apply!).</span>
+            <span class="cmd-desc">Bump Echo Haven on Disboard every 2 hours to earn <strong>+50 Echo Shards</strong> (multipliers apply). Raymond automatically pings the <strong>Bump Squad</strong> role when the 2-hour timer is up.</span>
           </div>
         </div>
       </section>
@@ -505,20 +560,26 @@
       <!-- ECONOMY & SHOP -->
       <section id="economy" class="section">
         <div class="section-header">
-          <h3>💰 Economy &amp; Premium Shop</h3>
+          <h3>💰 Economy, Multipliers &amp; Premium Shop</h3>
           <span class="pill pill-gold">Currency: Echo Shards 💠</span>
         </div>
 
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="card">
-            <h4>Daily Rations &amp; Multipliers</h4>
-            <p>Use <code class="cmd-code" data-copy="/economy daily">/economy daily</code> (or <code>!r daily</code>) every 24 hours for <strong>100 💠</strong>.</p>
-            <p><strong>Multiplier Stacking:</strong> An active <strong>Amulet Coin</strong> gives <strong>1.5x</strong> for 24h. Server Boosters get <strong>2.0x</strong>. Together they stack to <strong>3.0x</strong> on dailies, bumps, and casino wins.</p>
+            <h4>Daily Rations &amp; Multiplier Stacking</h4>
+            <p>Claim <code class="cmd-code" data-copy="/economy daily">/economy daily</code> (or <code>!r daily</code>) once every 24 hours for <strong>100 💠</strong>.</p>
+            <ul>
+              <li><strong>Amulet Coin:</strong> <code>1.5x</code> payout for 24 hours.</li>
+              <li><strong>Server Booster:</strong> Permanent <code>2.0x</code> payout while boosting.</li>
+              <li><strong>Combined Stack:</strong> <code>3.0x</code> total on dailies, Disboard bumps, and casino wins!</li>
+            </ul>
           </div>
           <div class="card">
-            <h4>Buying &amp; Using Items</h4>
-            <p>Buy with <code class="cmd-code" data-copy="/economy buy">/economy buy [item]</code> or <code>!r buy "item name"</code>.</p>
-            <p>Check your bag with <code class="cmd-code" data-copy="/economy inventory">/economy inventory</code> and activate items with <code class="cmd-code" data-copy="/economy use">/economy use [item]</code>.</p>
+            <h4>Shopping &amp; Inventory</h4>
+            <p><code class="cmd-code" data-copy="/economy shop">/economy shop</code> or <code>!r shop</code> — Browse all tiers.</p>
+            <p><code class="cmd-code" data-copy="/economy buy ">/economy buy &lt;item&gt;</code> or <code>!r buy "item"</code> — Purchase an item.</p>
+            <p><code class="cmd-code" data-copy="/economy inventory">/economy inventory</code> or <code>!r inv</code> — View your owned items.</p>
+            <p><code class="cmd-code" data-copy="/economy use ">/economy use &lt;item&gt; [details]</code> — Activate or inspect an item.</p>
           </div>
         </div>
 
@@ -529,7 +590,7 @@
                 <th>Tier</th>
                 <th>Item</th>
                 <th>Price</th>
-                <th>Effect / Details</th>
+                <th>Usage &amp; Effect</th>
               </tr>
             </thead>
             <tbody>
@@ -537,7 +598,7 @@
                 <td><span class="pill pill-green">Tier 1</span></td>
                 <td><strong>Expedition Ration</strong></td>
                 <td>1,500 💠</td>
-                <td>Grants an instant <strong>+50 Reputation</strong> to one of your approved characters.</td>
+                <td>Grants <strong>+50 Reputation</strong> to an approved character. Usage: <code>!r use "expedition ration" Character Name</code></td>
               </tr>
               <tr>
                 <td><span class="pill pill-green">Tier 1</span></td>
@@ -549,37 +610,37 @@
                 <td><span class="pill pill-purple">Tier 2</span></td>
                 <td><strong>Evolution Stones</strong></td>
                 <td>3,000 💠</td>
-                <td>Fire, Water, Leaf, Thunder, Moon, Sun, Shiny, Dusk, Dawn, or Ice Stone.</td>
+                <td>Lore items: Fire, Water, Leaf, Thunder, Moon, Sun, Shiny, Dusk, Dawn, or Ice Stone.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-purple">Tier 2</span></td>
                 <td><strong>Key Lore Items</strong></td>
                 <td>10,000 💠</td>
-                <td>Mega Bracelet, Z-Ring, or Tera Orb.</td>
+                <td>Lore items: <strong>Mega Bracelet</strong>, <strong>Z-Ring</strong>, or <strong>Tera Orb</strong>.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-purple">Tier 2</span></td>
                 <td><strong>Mega Stones</strong></td>
                 <td>50,000 💠</td>
-                <td>All 47 specific Mega Stones (searchable below).</td>
+                <td>All 47 specific Mega Stones available (see searchable catalog below).</td>
               </tr>
               <tr>
                 <td><span class="pill pill-gold">Tier 3</span></td>
                 <td><strong>Custom Emoji</strong></td>
                 <td>150,000 💠</td>
-                <td>Redeem via Staff Ticket to add a custom emoji to the server.</td>
+                <td>Redeem and open a Staff Ticket with your image &amp; desired emoji name.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-gold">Tier 3</span></td>
                 <td><strong>Custom Role</strong></td>
                 <td>250,000 💠</td>
-                <td>Creates and equips your own custom-colored role (<code>!r use "custom role" #HEX Name</code>).</td>
+                <td>Instantly creates and equips a custom role. Usage: <code>!r use "custom role" #FF0000 Role Name</code></td>
               </tr>
               <tr>
                 <td><span class="pill pill-gold">Tier 4</span></td>
                 <td><strong>RP Base</strong></td>
                 <td>1,000,000 💠</td>
-                <td>Constructs your own permanently managed personal RP text channel.</td>
+                <td>Creates your own permanently managed personal RP text channel. Usage: <code>!r use "rp base" Base Name</code></td>
               </tr>
             </tbody>
           </table>
@@ -601,21 +662,34 @@
       <section id="leveling" class="section">
         <div class="section-header">
           <h3>📈 Leveling System &amp; Milestone Roles</h3>
-          <span class="pill pill-green">60s XP Cooldown</span>
+          <span class="pill pill-green">60s Cooldown • Ping-Free Alerts</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div class="card">
+            <h4>"Chat Well" XP Mechanics</h4>
+            <p>Messages outside <code>#bot-commands</code> (3+ characters, non-commands) earn XP once every 60 seconds based on message length:</p>
+            <ul>
+              <li><strong>3–9 characters:</strong> 8–12 XP</li>
+              <li><strong>10–39 characters:</strong> 18–25 XP</li>
+              <li><strong>40–99 characters:</strong> 26–35 XP</li>
+              <li><strong>100+ characters:</strong> 36–45 XP</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Role Hoisting &amp; Leaderboard Rules</h4>
+            <p>Level-up announcements post cleanly in the dedicated level-up channel without pinging you.</p>
+            <p>Once you hit <strong>Level 10</strong>, you keep <em>Settler [Level 10]</em> for media/embed perks while higher milestone roles (Levels 20–100) automatically upgrade and hoist you above <em>Citizen</em>.</p>
+            <p>Members who leave the server are automatically pruned from the leaderboard.</p>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom: 16px;">
-          <h4>"Chat Well" XP Curve</h4>
-          <p>
-            Messages earn XP once per minute outside bot-commands. Longer, higher-effort messages earn more XP
-            (8–12 XP for short replies, up to 36–45 XP for 100+ character messages). Levels 1–10 progress quickly;
-            Levels 11–100 scale exponentially.
-          </p>
-
-          <div class="calc-box" style="margin-top: 12px;">
+          <h4>Interactive Level → XP Calculator (Levels 1–100)</h4>
+          <div class="calc-box" style="margin-top: 10px;">
             <div>
               <label for="lvlInput" style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
-                Interactive Level → XP Calculator (1–100)
+                Enter Target Level (1–100)
               </label>
               <input type="number" id="lvlInput" class="num-input" min="1" max="100" value="10" />
             </div>
@@ -638,27 +712,29 @@
         </div>
       </section>
 
-      <!-- CHARACTERS & BOUNTIES -->
+      <!-- CHARACTERS & DOCS -->
       <section id="characters" class="section">
         <div class="section-header">
-          <h3>🎭 Characters &amp; Roleplay Bounties</h3>
+          <h3>🎭 Character Sheets, Google Docs &amp; Versioning</h3>
+          <span class="pill pill-cyan">Auto-Formatted Forum Threads</span>
         </div>
 
         <div class="grid-2" style="margin-bottom: 16px;">
           <div class="card">
-            <h4>Submitting a Character</h4>
-            <p>You can submit directly in Discord or paste a <strong>Google Docs link</strong> (or upload a <code>.docx</code> file).</p>
-            <p><strong>Important for Google Docs:</strong> Set sharing to <em>Anyone with the link → Viewer</em> so Raymond can translate your text and carry over all embedded artwork straight into your personal forum thread.</p>
+            <h4>Submitting Characters &amp; Teams</h4>
+            <p>Submit using plain Discord text, an uploaded <code>.docx</code> / <code>.txt</code> file, or a <strong>Google Docs link</strong>.</p>
+            <p><strong>Google Docs Sharing Rule:</strong> Set your doc to <em>Anyone with the link → Viewer</em>. When approved, Raymond automatically converts headings, bold/italics, and tables into Discord Markdown, extracts all embedded artwork, and posts everything into your personal forum thread (<code>YourName's Characters</code>).</p>
           </div>
           <div class="card">
-            <h4>Roleplay Bounties</h4>
-            <p><code class="cmd-code" data-copy="!r bountyrole">!r bountyrole</code> — Toggle bounty ping notifications on or off.</p>
-            <p><code class="cmd-code" data-copy="!r claim ">!r claim [Character Name]</code> — Run inside an active bounty thread when you finish the RP to register for the Shard &amp; Reputation payout.</p>
+            <h4>Versioned Character Edits</h4>
+            <p>Need to update an approved character's age, species, personality, backstory, or art? Staff can post a clean versioned update directly into your existing character forum thread.</p>
+            <p>Every edit automatically increments the character's version counter (<code>Version 2</code>, <code>Version 3</code>, etc.) and stamps it with <code>Edited on &lt;Date&gt;</code>.</p>
           </div>
         </div>
 
         <div class="card">
           <h4>Character Reputation Ranks</h4>
+          <p>Earn Reputation (🌟) by completing Roleplay Bounties or consuming Expedition Rations:</p>
           <p>
             🥉 <strong>Rookie Explorer</strong> (0–49) &nbsp;•&nbsp;
             🥈 <strong>Bronze Mercenary</strong> (50–149) &nbsp;•&nbsp;
@@ -670,33 +746,77 @@
         </div>
       </section>
 
+      <!-- ROLEPLAY BOUNTIES -->
+      <section id="bounties" class="section">
+        <div class="section-header">
+          <h3>⚔️ Guild Nexus &amp; Roleplay Bounties</h3>
+          <span class="pill pill-gold">Shards + Reputation Payouts</span>
+        </div>
+
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r bountyrole">!r bountyrole</code>
+            <span class="cmd-desc">Toggle the active RP Bounty ping role on or off so you get notified whenever a new bounty goes live.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r claim ">!r claim [Character Name]</code>
+            <span class="cmd-desc">Use inside an active Bounty Thread after finishing the RP to register your approved character for the reward split.</span>
+          </div>
+        </div>
+      </section>
+
       <!-- CASINO -->
       <section id="casino" class="section">
         <div class="section-header">
           <h3>🎰 Echo Haven Casino</h3>
-          <span class="pill pill-gold">Use in #bot-commands</span>
+          <span class="pill pill-gold">Use in #bot-commands • Multipliers Apply</span>
         </div>
 
         <div class="grid-2">
           <div class="card">
             <h4>🏎️ Cyclizar Derby — 3.0x Payout</h4>
             <p><code class="cmd-code" data-copy="/casino race">/casino race &lt;color&gt; &lt;bet&gt;</code></p>
-            <p>Bet on 🔴 Red, 🔵 Blue, 🟢 Green, or 🟡 Yellow in a 4-way dirt track drag race.</p>
+            <p>A 4-way dirt track drag race! Bet on 🔴 <strong>Red</strong> (aggressive drifter), 🔵 <strong>Blue</strong> (nimble corner-taker), 🟢 <strong>Green</strong> (balanced crowd-pleaser), or 🟡 <strong>Yellow</strong> (unpredictable speedster).</p>
           </div>
           <div class="card">
             <h4>🤼 Machoke Wrestling — 1.8x Payout</h4>
             <p><code class="cmd-code" data-copy="/casino wrestle">/casino wrestle &lt;fighter&gt; &lt;bet&gt;</code></p>
-            <p>Pick 💥 Crusher (dirty brawler) or 🥋 Iron (disciplined martial artist) in the underground ring.</p>
+            <p>Underground arena bout between 💥 <strong>Crusher</strong> (dirty brawler) and 🥋 <strong>Iron</strong> (disciplined martial artist).</p>
           </div>
           <div class="card">
             <h4>🐉 Scale Shooting — 2.5x Payout</h4>
             <p><code class="cmd-code" data-copy="/casino scaleshot">/casino scaleshot &lt;shooter&gt; &lt;bet&gt;</code></p>
-            <p>Bet on 🎯 Apex, 🌪️ Brute, or ✨ Clang as three Kommo-o shatter launched clay skeets.</p>
+            <p>Three Kommo-o shatter launched clay skeets: 🎯 <strong>Apex</strong> (precise veteran), 🌪️ <strong>Brute</strong> (chaotic rapid-fire), or ✨ <strong>Clang</strong> (deafening show-off).</p>
           </div>
           <div class="card">
             <h4>🎰 Slot Machine — 1.5x / 5.0x Payout</h4>
             <p><code class="cmd-code" data-copy="/casino slots">/casino slots &lt;bet&gt;</code></p>
-            <p>Match 2 of a kind for <strong>1.5x</strong>, or hit all 3 for a <strong>5.0x Jackpot</strong>.</p>
+            <p>Classic 3-reel machine. Match 2 of a kind for <strong>1.5x</strong>, or hit all 3 for a <strong>5.0x Jackpot</strong>. View rules anytime with <code class="cmd-code" data-copy="/casino menu">/casino menu</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECURITY & LOGGING -->
+      <section id="security" class="section">
+        <div class="section-header">
+          <h3>🛡️ Automated Security &amp; Server Logging</h3>
+          <span class="pill pill-red">24/7 Protection</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h4>Anti-Invite &amp; Anti-Spam</h4>
+            <p>Unauthorized <code>discord.gg/</code> or <code>discord.com/invite/</code> links are deleted with an automatic <strong>1-hour timeout</strong> (exempting Staff, Partners/Allies, and designated partner channels).</p>
+            <p>Sending <strong>10+ messages within 7 seconds</strong> triggers an automatic anti-raid ban.</p>
+          </div>
+          <div class="card">
+            <h4>Honeypot &amp; Age Trap</h4>
+            <p>Brand-new Discord accounts under <strong>24 hours old</strong> are automatically kicked on join.</p>
+            <p>Accounts selecting the bait <code>Sus</code> role during onboarding have all other roles stripped and are quarantined to the Abyss.</p>
+          </div>
+          <div class="card">
+            <h4>Full Audit &amp; Activity Logs</h4>
+            <p>Logs message edits/deletes, global &amp; server avatar changes, username/nickname/role updates, invite tracking, server setting/channel/role changes, and Auttaja-style Wall of Shame moderation logs.</p>
           </div>
         </div>
       </section>
@@ -704,49 +824,95 @@
       <!-- STAFF REFERENCE -->
       <section id="staff" class="section staff-only">
         <div class="section-header">
-          <h3>🛡️ Staff Reference</h3>
+          <h3>⚙️ Staff Reference</h3>
           <span class="pill pill-purple">Staff Only</span>
         </div>
 
-        <div class="note">
-          <strong>Versioned Character Edits:</strong> Use <code>/character edit</code> to post a versioned update
-          (<code>Version 2</code>, <code>Version 3</code>, stamped with <code>Edited on &lt;date&gt;</code>) directly into
-          a member's approved character forum thread. You can supply a Google Doc URL, edit individual template fields
-          (<em>Name, Age, Species, Personality, Backstory, Art Credit</em>), or attach new art directly.
-        </div>
-
+        <h4 class="sub-heading">🎭 Character, Doc &amp; Team Management</h4>
         <div class="cmd-list">
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/character edit">/character edit</code>
-            <span class="cmd-desc">Post a versioned edit (<code>Version X</code> + <code>Edited on &lt;date&gt;</code>) using a Google Doc link or individual character fields.</span>
+            <span class="cmd-desc">Post a versioned edit (<code>Version X</code> + <code>Edited on &lt;date&gt;</code>) via <code>doc_url</code>, individual fields (<em>new_name, age, species, personality, backstory, art_credit</em>), and/or direct <code>art_image</code> upload.</span>
           </div>
           <div class="cmd-row">
-            <code class="cmd-code" data-copy="/import_doc">/import_doc &lt;member&gt; &lt;doc_url&gt;</code>
-            <span class="cmd-desc">Translate a public Google Doc (text + images) directly into a member's character forum thread and register them.</span>
-          </div>
-          <div class="cmd-row">
-            <code class="cmd-code" data-copy="/character add">/character add &lt;member&gt; &lt;name&gt; [rep]</code>
-            <span class="cmd-desc">Manually register a character on a member's roster (<code>/character remove</code> to delete).</span>
+            <code class="cmd-code" data-copy="/import_doc">/import_doc &lt;member&gt; &lt;doc_url&gt; [name]</code>
+            <span class="cmd-desc">Translate a public Google Doc (text + images) directly into a member's character forum thread and register them (prefix: <code>!r importdoc</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="!r approve">!r approve [manual_name]</code>
-            <span class="cmd-desc">Reply to a submission to approve, translate docs/images, post to forum, and grant Verified Roleplayer.</span>
+            <span class="cmd-desc">Reply to a character submission to approve, translate docs/images, post to forum, register, and grant Verified Roleplayer.</span>
           </div>
           <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r resolve">!r resolve @Creator &lt;total_shards&gt; &lt;rep&gt;</code>
-            <span class="cmd-desc">Run inside an active bounty thread to split Shards evenly, award Reputation, and lock/archive the thread.</span>
+            <code class="cmd-code" data-copy="!r reject ">!r reject &lt;reason&gt;</code>
+            <span class="cmd-desc">Reply to a character submission to delete it and DM the submitter the rejection reason.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r approve-team">!r approve-team</code>
+            <span class="cmd-desc">Reply to a team submission to approve and move it to the Approved Teams channel (<code>!r reject-team &lt;reason&gt;</code> to reject).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/character add">/character add &lt;member&gt; &lt;name&gt; [rep]</code>
+            <span class="cmd-desc">Manually add a character to a roster (<code>!r addchar</code>). Use <code>/character remove</code> or <code>!r removechar</code> to remove.</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">⚔️ Bounty Administration</h4>
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r approve-bounty">!r approve-bounty [tag_name]</code>
+            <span class="cmd-desc">Reply to a bounty submission to publish it to the Active Bounties forum and ping the RP Bounty role (<code>!r reject-bounty &lt;reason&gt;</code> to reject).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r resolve ">!r resolve @Creator &lt;total_shards&gt; &lt;rep&gt;</code>
+            <span class="cmd-desc">Run inside an active bounty thread to deduct Shards from the creator, split evenly among all claimants, award Reputation, and lock/archive the thread.</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">📈 Economy, Leveling &amp; Server Config</h4>
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r addshard ">!r addshard @member &lt;amount&gt;</code>
+            <span class="cmd-desc">Add or remove (negative number) Echo Shards from a member's wallet.</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/setlevel">/setlevel &lt;member&gt; &lt;level&gt;</code>
-            <span class="cmd-desc">Set a member's chat level (0–100) and automatically sync their milestone roles.</span>
+            <span class="cmd-desc">Set a member's chat level (0–100) and automatically sync their milestone roles (prefix: <code>!r setlevel</code>).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/set_level_channel">/set_level_channel &lt;channel&gt;</code>
+            <span class="cmd-desc">Change the channel where Raymond posts level-up announcements.</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/sync_arcane">/sync_arcane</code>
+            <span class="cmd-desc">Scan all members' existing level roles and seed their starting level &amp; XP (prefix: <code>!r syncarcane</code>).</span>
           </div>
           <div class="cmd-row">
             <code class="cmd-code" data-copy="/prune_leaderboard">/prune_leaderboard</code>
-            <span class="cmd-desc">Remove departed members from the leveling database.</span>
+            <span class="cmd-desc">Remove departed members from the leveling database (prefix: <code>!r prunelb</code>).</span>
           </div>
           <div class="cmd-row">
-            <code class="cmd-code" data-copy="!r unsus">!r unsus @member</code>
-            <span class="cmd-desc">Lift onboarding honeypot quarantine and restore the Citizen role.</span>
+            <code class="cmd-code" data-copy="/reactionrole_add">/reactionrole_add &lt;msg_id&gt; &lt;emoji&gt; &lt;role&gt;</code>
+            <span class="cmd-desc">Bind a self-assignable role to a reaction on a message in the current channel (<code>/reactionrole_remove</code> to unbind).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="/test_bump">/test_bump</code>
+            <span class="cmd-desc">Instantly test the Bump Squad reminder embed and role ping in the current channel.</span>
+          </div>
+        </div>
+
+        <h4 class="sub-heading">🔨 Moderation &amp; Quarantine</h4>
+        <div class="cmd-list">
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r kick ">!r kick @member [reason]</code>
+            <span class="cmd-desc">Kick a member and log to Wall of Shame / Staff Logs (<code>!r multikick @u1 @u2 [reason]</code> for mass kicks).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r ban ">!r ban &lt;@member or ID&gt; [reason]</code>
+            <span class="cmd-desc">Ban a user by mention or ID (<code>!r multiban</code> for mass bans, <code>!r unban &lt;ID&gt; [reason]</code> to unban).</span>
+          </div>
+          <div class="cmd-row">
+            <code class="cmd-code" data-copy="!r unsus ">!r unsus @member</code>
+            <span class="cmd-desc">Remove the onboarding honeypot <code>Sus</code> role and restore <code>Citizen</code> access.</span>
           </div>
         </div>
       </section>
@@ -768,8 +934,8 @@
     ];
 
     const MILESTONES = [
-      { lvl: 10, role: "Settler [Level 10]", perk: "Unlocks link embeds & media uploads in general chat" },
-      { lvl: 20, role: "Noibat [Level 20]", perk: "Hoisted rank role" },
+      { lvl: 10, role: "Settler [Level 10]", perk: "Unlocks link embeds & media uploads in general chat (kept permanently)" },
+      { lvl: 20, role: "Noibat [Level 20]", perk: "Hoisted rank role above Citizen" },
       { lvl: 30, role: "Young Noibat [Level 30]", perk: "Hoisted rank role" },
       { lvl: 40, role: "Bullied Noibat [Level 40]", perk: "Hoisted rank role" },
       { lvl: 50, role: "Teenage Noivern [Level 50]", perk: "Hoisted rank role" },
@@ -787,7 +953,6 @@
       return Math.floor(1400 + 35 * (diff ** 2.6) + 150 * diff);
     }
 
-    // Toast helper
     const toast = document.getElementById("toast");
     let toastTimer;
     function showToast(msg) {
@@ -805,7 +970,6 @@
       el.addEventListener("click", () => copyText(el.dataset.copy || el.textContent.trim()));
     });
 
-    // Render Mega Stones
     const stoneGrid = document.getElementById("stoneGrid");
     const stoneSearch = document.getElementById("stoneSearch");
 
@@ -827,7 +991,6 @@
     renderStones();
     stoneSearch.addEventListener("input", e => renderStones(e.target.value));
 
-    // Render Milestone Table
     const milestoneTable = document.getElementById("milestoneTable");
     milestoneTable.innerHTML = MILESTONES.map(m => `
       <tr>
@@ -838,7 +1001,6 @@
       </tr>
     `).join("");
 
-    // XP Calculator
     const lvlInput = document.getElementById("lvlInput");
     const lvlOutput = document.getElementById("lvlOutput");
 
@@ -859,7 +1021,6 @@
     lvlInput.addEventListener("input", updateCalc);
     updateCalc();
 
-    // Staff Toggle
     const staffToggle = document.getElementById("staffToggle");
     staffToggle.addEventListener("change", () => {
       document.body.classList.toggle("show-staff", staffToggle.checked);
